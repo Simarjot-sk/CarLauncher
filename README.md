@@ -2,14 +2,24 @@
 
 A clean, lightweight landscape Android home launcher designed for car head units and mounted tablets. Built with Kotlin, ViewBinding, and Material You expressive custom shapes.
 
+## Screenshots
+
+| Dashboard | App Drawer |
+| --- | --- |
+| ![Dashboard screenshot showing analog clock, digital time/date pill, GPS status, speedometer, and quick dock](docs/screenshots/dashboard.png) | ![App Drawer screenshot showing the 5-column grid of installed apps and Launcher Settings](docs/screenshots/app-drawer.png) |
+
+## Motivation
+
+Many budget and older Android car head units have limited RAM and CPU, so heavy launchers feel sluggish or waste the home screen on cluttered widgets and empty icon grids. Car Launcher was built to be a lightweight, no-bloat alternative that runs smoothly on less capable hardware while putting useful at-a-glance driving information—time, date, GPS status, and live speed—front and center.
+
 ## Features
 
 - **Immersive Dashboard** — Fullscreen landscape `HOME` launcher that hides system bars across resume transitions and blocks the back button on the root screen.
-- **Digital Clock & Date Widget** — High-contrast `HH:mm` clock and `EEE, d MMM` date pill set inside a custom squircle widget (`PixelShapeView`).
-- **Live GPS Speedometer** — Circular arc gauge (`SpeedArcView`, `0–140 km/h`) powered by Android `LocationManager` (`500 ms` update interval) with:
+- **Analog Clock & At-a-Glance Pill** — Scalloped 12-lobed analog clock (`PixelAnalogClockView`) with rounded Material You hands, an orbiting seconds dot, and a compact day-date label (`EEE d`), paired with a top-left `HH:mm` digital clock and `EEE, d MMM` date pill.
+- **Live GPS Speedometer** — Rounded-square speedometer card (`PixelShapeView`) with a circular `270°` arc gauge (`SpeedArcView`, `0–140 km/h`), scale pips, lavender gradient sweep, and orbiting tip dot powered by Android `LocationManager` (`500 ms` update interval) with:
   - Low-speed GPS drift filtering (`< 2.0 km/h` clamped to `0 km/h`).
   - Live status pill: *Waiting for permission…*, *GPS Permission Denied*, *GPS Disabled*, *Searching for GPS…*, and *GPS Connected*.
-- **Bottom Quick Dock** — Fast access to **Car Play** (`com.shihab.diplay`) and **All Apps**.
+- **Bottom Floating Quick Dock** — Fast access to **Car Play** (`com.shihab.diplay`) and **All Apps**.
 - **App Drawer** — Fullscreen 5-column grid (tailored for `1024×600` landscape displays) listing all launchable installed apps alphabetically alongside a built-in **Launcher Settings** shortcut.
 - **Default Launcher Management** — Dedicated **Launcher Settings** screen to set or remove Car Launcher as the default Home app:
   - Uses `RoleManager` (`ROLE_HOME`) on Android 10+ (API 29+).
@@ -21,8 +31,9 @@ A clean, lightweight landscape Android home launcher designed for car head units
 
 | View | Purpose |
 | --- | --- |
-| `PixelShapeView` | Renders custom filled vector shapes (`wavy_circle`, `clover`, `pebble`, `squircle`) configurable via XML attributes. |
-| `SpeedArcView` | Draws a `270°` rounded speed arc gauge against a configurable `maxSpeed` (default `140f` km/h). |
+| `PixelAnalogClockView` | Renders a scalloped 12-lobed analog clock with rounded hands, an orbiting seconds dot, and a compact day-date label. |
+| `PixelShapeView` | Renders custom filled vector shapes (`wavy_circle`, `clover`, `pebble`, `squircle`, `rounded_square`) configurable via XML attributes. |
+| `SpeedArcView` | Draws a `270°` rounded speed arc gauge with scale pips, a gradient sweep, and an orbiting tip dot against a configurable `maxSpeed` (default `140f` km/h). |
 
 ## Project Structure
 
@@ -36,7 +47,7 @@ app/src/main/java/com/simarjot/carlauncher/
 │   ├── model/             # AppInfo, AppLaunchTarget
 │   └── repository/        # InstalledAppsRepository
 └── ui/
-    ├── dashboard/         # MainActivity, DashboardViewModel, PixelShapeView, SpeedArcView
+    ├── dashboard/         # MainActivity, DashboardViewModel, PixelAnalogClockView, PixelShapeView, SpeedArcView
     ├── drawer/            # AppDrawerActivity, AppDrawerViewModel, AppGridAdapter
     └── settings/          # LauncherSettingsActivity, LauncherSettingsViewModel
 ```
