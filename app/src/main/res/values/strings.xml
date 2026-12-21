@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Car Launcher</string>
+    <string name="gps_connected">GPS Connected</string>
+    <string name="gps_searching">Searching for GPS…</string>
+    <string name="gps_disabled">GPS Disabled</string>
+    <string name="gps_permission_denied">GPS Permission Denied</string>
+    <string name="gps_waiting_permission">Waiting for permission…</string>
+    <string name="speed_unit_kmh">km/h</string>
+    <string name="speed_default_value">0</string>
+    <string name="dock_car_play">Car Play</string>
+    <string name="dock_all_apps">All Apps</string>
+    <string name="apps_title">Apps</string>
+    <string name="back_content_description">Back</string>
+    <string name="error_app_not_installed">%1$s not installed</string>
+    <string name="error_cannot_launch_app">Cannot launch %1$s</string>
+    <string name="settings_default_home_hint">Open Apps → Default apps → Home app</string>
+    <string name="error_unable_to_open_settings">Unable to open Settings</string>
+    <string name="launcher_settings_title">Launcher Settings</string>
+    <string name="launcher_settings_status_default">Currently set as default Home launcher</string>
+    <string name="launcher_settings_status_not_default">Not set as default Home launcher</string>
+    <string name="launcher_settings_default_section_title">Default Launcher</string>
+    <string name="launcher_settings_default_section_desc">Choose whether Car Launcher opens when you press the Home button.</string>
+    <string name="launcher_settings_set_default">Set as Default</string>
+    <string name="launcher_settings_remove_default">Remove as Default</string>
+    <string name="launcher_settings_remove_hint">Select your original launcher as the default Home app</string>
+    <string name="launcher_settings_clear_defaults_hint">Tap Open by default → Clear defaults to restore your original launcher</string>
+    <string name="launcher_settings_already_default">Car Launcher is already the default launcher</string>
+    <string name="launcher_settings_not_default_toast">Car Launcher is not currently the default launcher</string>
+    <string name="launcher_settings_about_title">About</string>
+    <string name="launcher_settings_version_label">App Version</string>
+    <string name="launcher_settings_version_value">v%1$s (%2$d)</string>
+</resources>

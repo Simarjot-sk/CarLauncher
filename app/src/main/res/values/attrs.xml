@@ -1,0 +1,11 @@
+<resources>
+    <declare-styleable name="PixelShapeView">
+        <attr name="pixelShape" format="enum">
+            <enum name="wavy_circle" value="0" />
+            <enum name="clover" value="1" />
+            <enum name="pebble" value="2" />
+            <enum name="squircle" value="3" />
+        </attr>
+        <attr name="pixelShapeColor" format="color" />
+    </declare-styleable>
+</resources>

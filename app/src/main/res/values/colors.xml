@@ -1,0 +1,40 @@
+<resources>
+    <!-- Warm Cream & Blush Surfaces (from reference palette) -->
+    <color name="pixel_surface">#FBF7F5</color>
+    <color name="pixel_surface_container">#F7EAE7</color>
+    <color name="pixel_surface_container_high">#EFE0DD</color>
+    <color name="pixel_outline_subtle">#E6D5D1</color>
+    <color name="pixel_arc_track">#C4D7C0</color>
+
+    <!-- Warm Terracotta Primary & Blush Container -->
+    <color name="pixel_primary">#8D493A</color>
+    <color name="pixel_on_primary">#FFFFFF</color>
+    <color name="pixel_primary_container">#F8D5CF</color>
+    <color name="pixel_on_primary_container">#4F2B24</color>
+
+    <!-- Butter-Amber Secondary Container -->
+    <color name="pixel_secondary_container">#F5DD9D</color>
+    <color name="pixel_on_secondary_container">#524222</color>
+
+    <!-- Warm Coral-Clay Remove Pill -->
+    <color name="pixel_error">#F2C6BE</color>
+    <color name="pixel_on_error">#5C1F17</color>
+
+    <!-- Deep Espresso & Taupe Typography -->
+    <color name="pixel_on_surface">#2E2420</color>
+    <color name="pixel_on_surface_variant">#5D4F4A</color>
+
+    <!-- Expressive Widget Tokens -->
+    <color name="pixel_widget_clock_container">#F7EAE7</color>
+    <color name="pixel_widget_clock_text">#8D493A</color>
+    <color name="pixel_widget_clock_pill">#F8D5CF</color>
+    <color name="pixel_widget_clock_pill_text">#4F2B24</color>
+
+    <color name="pixel_widget_sage_container">#E2EDE0</color>
+    <color name="pixel_widget_sage_accent">#557D58</color>
+    <color name="pixel_widget_sage_text">#2B462D</color>
+    <color name="pixel_widget_sage_subtext">#526A54</color>
+
+    <color name="pixel_widget_amber_container">#F5DD9D</color>
+    <color name="pixel_widget_amber_text">#524222</color>
+</resources>

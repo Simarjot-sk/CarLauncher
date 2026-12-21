@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pixel_surface"
+    android:padding="16dp">
+
+    <!-- Top Status Pill -->
+    <TextView
+        android:id="@+id/tvGpsStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:background="@drawable/bg_weather_pill"
+        android:backgroundTint="@color/pixel_surface_container_high"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:text="@string/gps_connected"
+        android:textColor="@color/pixel_on_surface_variant"
+        android:textSize="13sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Center Vertical Split -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- LEFT WIDGET: Scalloped Wavy Pixel Clock -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardClock"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/dockContainer"
+        app:layout_constraintEnd_toStartOf="@id/guidelineCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.simarjot.carlauncher.ui.dashboard.PixelShapeView
+            android:id="@+id/clockWidgetShape"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:pixelShape="squircle"
+            app:pixelShapeColor="@color/pixel_widget_clock_container" />
+
+        <TextClock
+            android:id="@+id/tcTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:format12Hour="HH:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:textColor="@color/pixel_widget_clock_text"
+            android:textSize="82sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/tcDate"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextClock
+            android:id="@+id/tcDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_weather_pill"
+            android:backgroundTint="@color/pixel_widget_clock_pill"
+            android:format12Hour="EEE, d MMM"
+            android:format24Hour="EEE, d MMM"
+            android:letterSpacing="0.06"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:textAllCaps="true"
+            android:textColor="@color/pixel_widget_clock_pill_text"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tcTime" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- RIGHT WIDGET: Irregular 4-Leaf Clover Pixel Speedometer -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardSpeed"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        app:layout_constraintBottom_toBottomOf="@+id/cardClock"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guidelineCenter"
+        app:layout_constraintTop_toTopOf="@+id/cardClock">
+
+        <com.simarjot.carlauncher.ui.dashboard.PixelShapeView
+            android:id="@+id/speedWidgetShape"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:pixelShape="clover"
+            app:pixelShapeColor="@color/pixel_widget_sage_container" />
+
+        <com.simarjot.carlauncher.ui.dashboard.SpeedArcView
+            android:id="@+id/speedArc"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="28dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvSpeed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:paddingTop="8dp"
+            android:text="@string/speed_default_value"
+            android:textColor="@color/pixel_widget_sage_text"
+            android:textSize="68sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/tvUnit"
+            app:layout_constraintEnd_toEndOf="@id/speedArc"
+            app:layout_constraintStart_toStartOf="@id/speedArc"
+            app:layout_constraintTop_toTopOf="@id/speedArc"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvUnit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/speed_unit_kmh"
+            android:textColor="@color/pixel_widget_sage_subtext"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="@id/speedArc"
+            app:layout_constraintEnd_toEndOf="@id/speedArc"
+            app:layout_constraintStart_toStartOf="@id/speedArc"
+            app:layout_constraintTop_toBottomOf="@id/tvSpeed" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- BOTTOM PIXEL DOCK -->
+    <LinearLayout
+        android:id="@+id/dockContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_weather_pill"
+        android:backgroundTint="@color/pixel_surface_container"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/btnCarPlay"
+            android:layout_width="88dp"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="52dp"
+                android:layout_height="52dp">
+
+                <com.simarjot.carlauncher.ui.dashboard.PixelShapeView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:pixelShape="pebble"
+                    app:pixelShapeColor="@color/pixel_primary_container" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@android:drawable/ic_media_play"
+                    app:tint="@color/pixel_on_primary_container" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/dock_car_play"
+                android:textColor="@color/pixel_on_surface"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnAllApps"
+            android:layout_width="88dp"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="52dp"
+                android:layout_height="52dp">
+
+                <com.simarjot.carlauncher.ui.dashboard.PixelShapeView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:pixelShape="wavy_circle"
+                    app:pixelShapeColor="@color/pixel_secondary_container" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@android:drawable/ic_dialog_dialer"
+                    app:tint="@color/pixel_on_secondary_container" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/dock_all_apps"
+                android:textColor="@color/pixel_on_surface"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
