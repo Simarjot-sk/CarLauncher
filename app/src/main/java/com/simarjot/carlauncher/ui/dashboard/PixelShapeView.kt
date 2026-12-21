@@ -20,6 +20,7 @@ import kotlin.math.sin
  * - [SHAPE_CLOVER]: 4-lobed rounded clover silhouette
  * - [SHAPE_PEBBLE]: Organic irregular pebble silhouette
  * - [SHAPE_SQUIRCLE]: Continuous-curvature superellipse squircle
+ * - [SHAPE_ROUNDED_SQUARE]: Rounded-corner square card silhouette
  */
 class PixelShapeView @JvmOverloads constructor(
     context: Context,
@@ -32,15 +33,22 @@ class PixelShapeView @JvmOverloads constructor(
         const val SHAPE_CLOVER = 1
         const val SHAPE_PEBBLE = 2
         const val SHAPE_SQUIRCLE = 3
+        const val SHAPE_ROUNDED_SQUARE = 4
 
         private const val PATH_STEPS = 240
         private const val TWO_PI = (2.0 * Math.PI).toFloat()
         private const val SQUIRCLE_EXPONENT = 2f / 4.2f
+        private const val ROUNDED_SQUARE_CORNER_FACTOR = 0.36f // 18% of side length
     }
 
     private val path = Path()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
+    }
+
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
     }
 
     var shapeType: Int = SHAPE_WAVY_CIRCLE
@@ -59,6 +67,24 @@ class PixelShapeView @JvmOverloads constructor(
             invalidate()
         }
 
+    var shapeStrokeColor: Int = 0
+        set(value) {
+            field = value
+            strokePaint.color = value
+            invalidate()
+        }
+
+    var shapeStrokeWidth: Float = 0f
+        set(value) {
+            val clamped = value.coerceAtLeast(0f)
+            if (field != clamped) {
+                field = clamped
+                strokePaint.strokeWidth = clamped
+                rebuildPath()
+                invalidate()
+            }
+        }
+
     init {
         if (attrs != null) {
             val typedArray = context.obtainStyledAttributes(attrs, R.styleable.PixelShapeView)
@@ -70,6 +96,14 @@ class PixelShapeView @JvmOverloads constructor(
                 shapeColor = typedArray.getColor(
                     R.styleable.PixelShapeView_pixelShapeColor,
                     ContextCompat.getColor(context, R.color.pixel_surface_container)
+                )
+                shapeStrokeColor = typedArray.getColor(
+                    R.styleable.PixelShapeView_pixelShapeStrokeColor,
+                    0
+                )
+                shapeStrokeWidth = typedArray.getDimension(
+                    R.styleable.PixelShapeView_pixelShapeStrokeWidth,
+                    0f
                 )
             } finally {
                 typedArray.recycle()
@@ -88,6 +122,9 @@ class PixelShapeView @JvmOverloads constructor(
         super.onDraw(canvas)
         if (!path.isEmpty) {
             canvas.drawPath(path, paint)
+            if (shapeStrokeWidth > 0f && shapeStrokeColor != 0) {
+                canvas.drawPath(path, strokePaint)
+            }
         }
     }
 
@@ -95,10 +132,26 @@ class PixelShapeView @JvmOverloads constructor(
         path.reset()
         if (width <= 0 || height <= 0) return
 
-        val halfW = (width - paddingLeft - paddingRight) / 2f
-        val halfH = (height - paddingTop - paddingBottom) / 2f
-        val cx = paddingLeft + halfW
-        val cy = paddingTop + halfH
+        val strokeInset = shapeStrokeWidth / 2f
+        val halfW = (width - paddingLeft - paddingRight) / 2f - strokeInset
+        val halfH = (height - paddingTop - paddingBottom) / 2f - strokeInset
+        if (halfW <= 0f || halfH <= 0f) return
+        val cx = paddingLeft + (width - paddingLeft - paddingRight) / 2f
+        val cy = paddingTop + (height - paddingTop - paddingBottom) / 2f
+
+        if (shapeType == SHAPE_ROUNDED_SQUARE) {
+            val cornerRadius = kotlin.math.min(halfW, halfH) * ROUNDED_SQUARE_CORNER_FACTOR
+            path.addRoundRect(
+                cx - halfW,
+                cy - halfH,
+                cx + halfW,
+                cy + halfH,
+                cornerRadius,
+                cornerRadius,
+                Path.Direction.CW
+            )
+            return
+        }
 
         val maxFactor = when (shapeType) {
             SHAPE_WAVY_CIRCLE -> 1.055f

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1024dp"
+    android:height="600dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="600">
+
+    <!-- Deep obsidian-plum base -->
+    <path
+        android:fillColor="@color/pixel_surface"
+        android:pathData="M0,0h1024v600h-1024z" />
+
+    <!-- Soft sweeping upper-right Pixel wave (dark low-glare lavender tint) -->
+    <path
+        android:fillColor="@color/pixel_wave_soft"
+        android:pathData="M0,0 L1024,0 L1024,335 C870,290 770,380 610,275 C445,168 300,265 135,145 C75,102 35,72 0,58 Z" />
+
+    <!-- Mid layered obsidian-plum wave contour -->
+    <path
+        android:fillColor="@color/pixel_wave_deep"
+        android:pathData="M0,120 C165,205 320,175 480,270 C650,372 805,305 1024,415 L1024,600 L0,600 Z" />
+
+    <!-- Lower dark foreground wave for grounded dock contrast -->
+    <path
+        android:fillColor="@color/pixel_surface"
+        android:pathData="M0,340 C210,390 380,470 595,435 C775,405 905,465 1024,500 L1024,600 L0,600 Z" />
+</vector>

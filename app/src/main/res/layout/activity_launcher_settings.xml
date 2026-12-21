@@ -5,12 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/pixel_surface"
-    android:padding="16dp">
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="16dp">
 
     <ImageButton
         android:id="@+id/btnBack"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
         android:background="@drawable/bg_weather_pill"
         android:backgroundTint="@color/pixel_surface_container_high"
         android:contentDescription="@string/back_content_description"
@@ -93,7 +94,7 @@
             <TextView
                 android:id="@+id/btnSetAsDefault"
                 android:layout_width="0dp"
-                android:layout_height="52dp"
+                android:layout_height="56dp"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_weather_pill"
@@ -109,16 +110,16 @@
             <TextView
                 android:id="@+id/btnRemoveDefault"
                 android:layout_width="0dp"
-                android:layout_height="52dp"
+                android:layout_height="56dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_weather_pill"
-                android:backgroundTint="@color/pixel_error"
+                android:backgroundTint="@color/pixel_error_container"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
                 android:text="@string/launcher_settings_remove_default"
-                android:textColor="@color/pixel_on_error"
+                android:textColor="@color/pixel_on_error_container"
                 android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>

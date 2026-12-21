@@ -5,7 +5,10 @@
             <enum name="clover" value="1" />
             <enum name="pebble" value="2" />
             <enum name="squircle" value="3" />
+            <enum name="rounded_square" value="4" />
         </attr>
         <attr name="pixelShapeColor" format="color" />
+        <attr name="pixelShapeStrokeColor" format="color" />
+        <attr name="pixelShapeStrokeWidth" format="dimension" />
     </declare-styleable>
 </resources>

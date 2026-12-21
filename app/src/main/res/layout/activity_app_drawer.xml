@@ -4,12 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/pixel_surface"
-    android:padding="16dp">
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="16dp">
 
     <ImageButton
         android:id="@+id/btnBack"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
         android:background="@drawable/bg_weather_pill"
         android:backgroundTint="@color/pixel_surface_container_high"
         android:contentDescription="@string/back_content_description"

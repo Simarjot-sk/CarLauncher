@@ -8,12 +8,13 @@
     android:focusable="true"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="18dp">
 
     <ImageView
         android:id="@+id/ivAppIcon"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
         android:contentDescription="@null"
         android:scaleType="fitCenter" />
 
@@ -21,12 +22,12 @@
         android:id="@+id/tvAppName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
         android:textColor="@color/pixel_on_surface"
-        android:textSize="14sp"
+        android:textSize="15sp"
         android:textStyle="bold" />
 
 </LinearLayout>
